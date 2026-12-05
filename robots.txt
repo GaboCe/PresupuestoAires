@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aires.gabrielasa.com.ar/sitemap.xml
