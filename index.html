@@ -411,7 +411,6 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:spac
         </div>
         <div class="actions" id="acts">
           <button class="btn main" id="go" type="button">Enviar por WhatsApp</button>
-          <button class="btn ghost" id="copy" type="button">Copiar mensaje</button>
         </div>
         <p class="hint need" id="need">Sumá al menos una remera para enviar el pedido.</p>
         <div class="remind" id="remind" hidden>
@@ -597,14 +596,6 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:spac
   $("go").addEventListener("click",()=>{showRemind(true);$("wa").focus()});
   $("back").addEventListener("click",()=>{showRemind(false);$("go").focus()});
 
-  $("copy").addEventListener("click",()=>{
-    const t=$("msg").textContent,btn=$("copy");
-    const done=()=>{btn.textContent="Copiado";setTimeout(()=>btn.textContent="Copiar mensaje",1800)};
-    try{
-      navigator.clipboard.writeText(t).then(done).catch(sel);
-    }catch(e){sel()}
-    function sel(){const r=document.createRange();r.selectNodeContents($("msg"));const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent="Texto seleccionado"}
-  });
 
   update();
   document.querySelectorAll("#alias-txt,.alias-n").forEach(e=>e.textContent=ALIAS);
