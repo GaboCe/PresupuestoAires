@@ -194,6 +194,7 @@ textarea{min-height:70px;resize:vertical}
 .remind ol{margin:0;padding-left:20px;display:grid;gap:6px}
 .alias{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;padding:10px 12px;border:1px dashed var(--line);border-radius:6px;color:var(--fg)}
 .alias b{font-family:var(--body);letter-spacing:.02em}
+.alias small{color:var(--muted);font-size:.85rem}
 .alias .btn{padding:8px 12px;font-size:.9rem}
 .size.has{border-color:var(--accent)}
 .size.has b{color:var(--accent)}
@@ -402,7 +403,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:spac
         <div class="notes">
           <p>Presupuesto estimado; se confirma por WhatsApp al ver el diseño.</p>
           <p>Para arrancar el trabajo se abona una seña del 50%<span id="sena-monto"></span>.</p>
-          <div class="alias"><span>Alias Mercado Pago: <b id="alias-txt">gabriel.asa</b></span><button type="button" class="btn ghost" id="alias-copy">Copiar alias</button></div>
+          <div class="alias"><span>Alias Mercado Pago: <b id="alias-txt">gabriel.asa</b><br><small>A nombre de <span class="titular">César Gabriel Asa</span></small></span><button type="button" class="btn ghost" id="alias-copy">Copiar alias</button></div>
         </div>
         <div>
           <span class="lbl">Mensaje que se envía</span>
@@ -418,7 +419,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:spac
           <ol>
             <li>Tocá <strong>Abrir WhatsApp</strong>. El mensaje ya va escrito, solo envialo.</li>
             <li>Tocá el <strong>clip</strong> y mandá una foto de tu logo.</li>
-            <li>Transferí la seña de <strong id="sena-r">$0</strong> al alias <strong class="alias-n">gabriel.asa</strong> (Mercado Pago) y mandá el <strong>comprobante</strong> en ese mismo chat.</li>
+            <li>Transferí la seña de <strong id="sena-r">$0</strong> al alias <strong class="alias-n">gabriel.asa</strong> (Mercado Pago, a nombre de <span class="titular">César Gabriel Asa</span>) y mandá el <strong>comprobante</strong> en ese mismo chat.</li>
           </ol>
           <div class="actions">
             <a class="btn main" id="wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
@@ -479,6 +480,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:spac
   const PHONE="5492233040480";
   /* SEÑA: alias de Mercado Pago y porcentaje que se pide para arrancar */
   const ALIAS="gabriel.asa";
+  const TITULAR="César Gabriel Asa"; // nombre que aparece al transferir
   const SENA=0.5;
   const fmt=n=>"$"+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");
   const $=id=>document.getElementById(id);
@@ -574,7 +576,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:spac
       `• Total: ${total} ${total===1?"remera":"remeras"}, ${fmt(amount)}`,
       especiales?`• Talle especial XXXL: +${fmt(EXTRA_TALLE_ESPECIAL)} c/u (${fmt(extra)})`:null,
       notas?`• Comentarios: ${notas}`:null,
-      `• Seña (50%): ${fmt(sena)} al alias ${ALIAS}`,
+      `• Seña (50%): ${fmt(sena)} al alias ${ALIAS} (${TITULAR})`,
       `• Ahora te mando el logo y el comprobante de la seña por acá.`
     ].filter(Boolean).join("\n");
 
@@ -606,6 +608,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:spac
 
   update();
   document.querySelectorAll("#alias-txt,.alias-n").forEach(e=>e.textContent=ALIAS);
+  document.querySelectorAll(".titular").forEach(e=>e.textContent=TITULAR);
   $("alias-copy").addEventListener("click",()=>{const b=$("alias-copy");
     const ok=()=>{b.textContent="Alias copiado";setTimeout(()=>b.textContent="Copiar alias",1800)};
     try{navigator.clipboard.writeText(ALIAS).then(ok,()=>{})}catch(e){}});
