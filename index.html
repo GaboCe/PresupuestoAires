@@ -187,6 +187,10 @@ textarea{min-height:70px;resize:vertical}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:4px;padding:12px 18px;font:700 1rem var(--body);text-decoration:none;cursor:pointer;border:1.5px solid var(--accent)}
 .btn.main{background:var(--accent);color:var(--accent-ink);flex:1}
+/* Botones que abren WhatsApp: en el verde de WhatsApp (texto oscuro para que se lea bien) */
+.btn.wa-btn{background:#25D366;border-color:#25D366;color:#0b1f14}
+.btn.wa-btn:hover{background:#1fbe5b;border-color:#1fbe5b}
+.btn.wa-btn .ico{margin-right:0;color:#0b1f14;width:1.25em;height:1.25em}
 .btn.ghost{background:transparent;color:var(--fg)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .remind{border:2px solid var(--accent);border-radius:6px;padding:16px;display:grid;gap:10px;background:var(--bg)}
@@ -410,7 +414,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:spac
           <div class="msg" id="msg"></div>
         </div>
         <div class="actions" id="acts">
-          <button class="btn main" id="go" type="button">Enviar por WhatsApp</button>
+          <button class="btn main wa-btn" id="go" type="button"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
         </div>
         <p class="hint need" id="need">Sumá al menos una remera para enviar el pedido.</p>
         <div class="remind" id="remind" hidden>
@@ -421,7 +425,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:spac
             <li>Transferí la seña de <strong id="sena-r">$0</strong> al alias <strong class="alias-n">gabriel.asa</strong> (Mercado Pago, a nombre de <span class="titular">César Gabriel Asa</span>) y mandá el <strong>comprobante</strong> en ese mismo chat.</li>
           </ol>
           <div class="actions">
-            <a class="btn main" id="wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+            <a class="btn main wa-btn" id="wa" href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Abrir WhatsApp</a>
             <button class="btn ghost" id="back" type="button">Volver</button>
           </div>
         </div>
@@ -442,7 +446,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:spac
 
 <div class="barra" id="barra" aria-hidden="true">
   <div><b id="barra-n">0 remeras</b><span id="barra-t">$0</span></div>
-  <button class="btn main" id="barra-go" type="button" tabindex="-1">Enviar pedido</button>
+  <button class="btn main wa-btn" id="barra-go" type="button" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Enviar pedido</button>
 </div>
 <a class="to-top" id="to-top" href="#top" aria-label="Volver arriba"><svg aria-hidden="true"><use href="#i-up"/></svg></a>
 
